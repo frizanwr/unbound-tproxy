@@ -1,0 +1,16 @@
+[Unit]
+Description=DNS Transparent Proxy Setup Service
+After=network-online.target
+# Hapus Wants=unbound.service di sini
+# Kita hanya menyisakan Before agar urutannya benar JIKA keduanya jalan bersamaan
+Before=unbound.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/unbound-tproxy/bin/unbound-tproxy.sh start
+ExecStop=/opt/unbound-tproxy/bin/unbound-tproxy.sh stop
+RemainAfterExit=yes
+SuccessExitStatus=0
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,19 @@
+table ip unbound_tproxy {
+
+    chain prerouting {
+        type filter hook prerouting priority mangle; policy accept;
+
+        # Jangan intercept traffic lokal
+        fib saddr type local accept
+        fib daddr type local accept
+
+        # Jangan intercept traffic dari loopback
+        iifname "lo" accept
+
+        # Intercept semua DNS masuk (UDP)
+        udp dport 53 tproxy to :53 meta mark set 0x1 accept
+
+        # Intercept semua DNS masuk (TCP)
+        tcp dport 53 tproxy to :53 meta mark set 0x1 accept
+    }
+}
